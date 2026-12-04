@@ -1,0 +1,15 @@
+{
+    "name": "labplus-r1",
+    "version": "0.0.1",
+    "description": "LabPlus R1 (CH582M) robot control extension for micro:bit",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "README.md",
+        "main.ts"
+    ],
+    "public": true,
+    "preferredEditor": "tsprj"
+}
