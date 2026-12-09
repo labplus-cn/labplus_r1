@@ -3,7 +3,7 @@
 // 7 位 I2C 地址 0x30；micro:bit 接线：P19=SCL -> PB13，P20=SDA -> PB12，共地，
 // 总线需 4.7kΩ 上拉到 3.3V。协议见 doc/I2C_Slave_Protocol.md（版本 0x14）。
 
-//% color="#3b82f6" weight=90 icon="\uf1b9" block="LabPlus R1"
+//% color="#3b82f6" weight=90 icon="\uf1b9" block="LabPlus R1" advanced=false
 namespace robot {
 
     const ADDR = 0x30
@@ -50,16 +50,17 @@ namespace robot {
     }
 
     //% blockId=robot_motor block="电机 %index 速度 %speed"
-    //% index.min=0 index.max=1
+    //% index.min=1 index.max=2
     //% speed.min=-100 speed.max=100
     export function motor(index: number, speed: number) {
-        if (index < 0 || index > 1) return
+        if (index < 1 || index > 2) return
         if (speed > 100) speed = 100
         if (speed < -100) speed = -100
         let dir = 0
         if (speed > 0) dir = 1
         else if (speed < 0) { dir = 2; speed = -speed }
-        writeReg(0x10 + index * 2, [dir, speed])
+        if (index == 1) writeReg(0x10, [dir, speed])  // 左
+        else writeReg(0x12, [dir, speed])              // 右
     }
 
     //% blockId=robot_stop block="停车"
@@ -87,7 +88,7 @@ namespace robot {
     }
 
     //% blockId=robot_rgb_effect block="RGB 灯效 %effect 速度 %speed"
-    //% effect.min=0 effect.max=6
+    //% effect.min=0 effect.max=7
     export function rgbEffect(effect: number, speed: number = 25) {
         writeReg(0x60, [effect & 0x07, speed & 0xff])
     }
