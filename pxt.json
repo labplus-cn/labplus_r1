@@ -1,10 +1,13 @@
 {
     "name": "labplus-r1",
-    "version": "0.0.6",
+    "version": "0.0.9",
     "description": "LabPlus R1 (CH582M) robot control extension for micro:bit",
     "license": "MIT",
     "dependencies": {
-        "core": "*"
+        "core": "*",
+        "MakerBit-Ultrasonic": "github:1010Technologies/pxt-makerbit-ultrasonic#v1.0.8",
+        "MakerBit-IR-Receiver": "github:1010Technologies/pxt-makerbit-ir-receiver#v1.5.14",
+        "neopixel": "github:microsoft/pxt-neopixel#v0.7.6"
     },
     "files": [
         "README.md",
