@@ -1,8 +1,16 @@
-# 示例与课程
+# 玩法与示例
 
-[Wiki 首页](README.md) · [micro:bit 全部示例](../../examples/microbit/README.md) · [ESP32 全部示例](../../examples/esp32/README.md)
+[返回使用指南](README.md)
 
-每次运行一个示例，观察右栏现象。micro:bit 的 01～08 使用 MakeCode Python，09～11 使用 MakeCode JavaScript。ESP32 示例使用 MicroPython。先按 [快速上手](quick-start.md) 安装对应库。
+## 先挑一个想玩的
+
+- **给小车换灯效**。运行 [底灯示例](../../examples/microbit/11_rgb_underglow.ts)，按 micro:bit 的 A 键切换彩虹、跑马、呼吸和双闪，按 B 键熄灯。
+- **用手电筒带路**。运行 [追光示例](../../examples/microbit/08_light_follow.py)。启动时先移开手电筒，等小车记录环境光，再从左侧或右侧照它。
+- **让小车沿黑线走**。在白纸上铺一段黑线，把小车放在线上，再运行 [自动循迹示例](../../examples/microbit/05_linefollow_pid.py)。小车跑约 10 秒后会停车。
+
+先按 [第一次让小车动起来](quick-start.md) 装好扩展。每次使用表格中的一个示例即可。对于 micro:bit，后缀为 `.py` 的文件粘贴到 MakeCode 的 Python 编辑器，`.ts` 粘贴到 JavaScript 编辑器。ESP32 使用 MicroPython。
+
+## 全部示例
 
 | 练习 | micro:bit | ESP32 | 预期现象 |
 |---|---|---|---|

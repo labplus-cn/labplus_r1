@@ -1,19 +1,33 @@
-# 快速上手
+# 第一次让小车动起来
 
-[Wiki 首页](README.md)
+[返回使用指南](README.md)
 
-关闭小车电源，对照 [装车照片](../img/产品外观.png) 和 PCB 丝印插入主控。接上 3 节 AAA 电池盒或单节锂电池，核对电池极性。首次运行电机示例时架空驱动轮。
+下面以 micro:bit 为例。使用 Z20 的读者可跳到本页末尾。
 
-## micro:bit / MakeCode
+## 1. 装上主控和电池
 
-1. 打开 [MakeCode for micro:bit](https://makecode.microbit.org/)，新建项目，在「扩展」中粘贴 [LabPlus R1 扩展仓库地址](https://github.com/labplus-cn/labplus_r1)。
-2. 在 Python 编辑器中粘贴 [01 电机示例](../../examples/microbit/01_motor.py)，再将程序下载到 micro:bit。也可在「LabPlus R1」工具箱搭建等效积木。
-3. 检查两轮能否前进、后退和转向，并在演示结束后停车。再运行 [04 循迹 ADC 示例](../../examples/microbit/04_sensors.py)，在串口观察黑线和白纸上的读数变化。
+关掉小车电源，对照 [装车照片](../img/产品外观.png) 和插槽旁的标记插入 micro:bit。接上 3 节 7 号（AAA）电池盒或单节锂电池，核对正负极。先把两个驱动轮架空，再开小车电源。
 
-## LabPlus Z20 / ESP32-S3 MicroPython
+## 2. 打开 MakeCode，加小车积木
 
-1. 用串口工具将 [micropython_robot.py](../../examples/micropython_robot.py) 上传到已运行 MicroPython 的主控。
-2. 运行 [01 电机示例](../../examples/esp32/01_motor.py)。示例库默认 `SCL=43`、`SDA=44`。使用其他 ESP32 主控时，按实际接线修改 `Robot(sda=..., scl=...)`。
-3. 再运行 [04 循迹 ADC](../../examples/esp32/04_sensors.py)或 [04b 环境光](../../examples/esp32/04b_light_sensor.py)，检查传感器数据。
+用 USB 线把 micro:bit 连到电脑。打开 [MakeCode for micro:bit](https://makecode.microbit.org/)，点击「新建项目」，再打开「扩展」。把下面这个地址整行粘贴到搜索框，选中「LabPlus R1」。
 
-主控运行用户程序，CH582M 运行小车外设固件。单独更新 CH582M 时，使用 [固件下载与调试指南](../Download_and_Debug.md)。首次跑赛道前，可先进行 [循迹校准](troubleshooting.md#循迹校准与恢复)。
+```text
+https://github.com/labplus-cn/labplus_r1
+```
+
+## 3. 让左轮转一秒
+
+在「当开机时」积木里，按顺序放入这三条指令：
+
+1. 在「LabPlus R1」选方向式电机积木，填 **电机 1、正转、速度 40**。
+2. 在「基本」选「暂停」，填 **1000 毫秒**。
+3. 在「LabPlus R1」选「停车」。
+
+点击「下载」，按页面提示把程序传到 micro:bit。左轮应转约一秒后停下。看到车轮按预期转动后，再把车放到地面，试试 [双轮电机示例](../../examples/microbit/01_motor.py) 或选一个 [小项目](examples.md)。
+
+[搜不到扩展或车轮没动？](troubleshooting.md)
+
+## 用 LabPlus Z20 或 ESP32-S3
+
+在已运行 MicroPython 的主控上上传 [小车驱动](../../examples/micropython_robot.py)，再运行 [电机示例](../../examples/esp32/01_motor.py)。默认使用 SCL=43、SDA=44；如果用了其他 ESP32 主控，请对照实际接线。[ESP32 示例与接线](../../examples/esp32/README.md)
