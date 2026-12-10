@@ -34,7 +34,7 @@
 | 灯效 | RGB 灯效 (0~7) 速度 | `robot.rgbEffect(effect, speed)` |
 | 循迹灯 | 循迹灯 开/关 | `robot.lineLed(on)` |
 | 阈值 | 设置阈值 (0~255) | `robot.setThreshold(value)` |
-| 循迹 PID | 循迹 速度 / 停止循迹 | `robot.pidStart(base)` / `robot.pidStop()` |
+| 循迹 PID | 循迹 速度（默认 50） / 停止循迹 | `robot.pidStart(base)` / `robot.pidStop()` |
 | 读取循迹 | 读取循迹 / 数字量 | `robot.line()` / `robot.lineDig()` |
 | 读取光敏 | 读取光敏 | `robot.light()` |
 | 现场校准 | 开始 / 结束 / 恢复出厂 | `robot.calStart()` / `robot.calFinish()` / `robot.factoryReset()` |

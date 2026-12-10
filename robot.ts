@@ -121,9 +121,9 @@ namespace robot {
     }
 
     //% blockId=robot_pid_start block="循迹 速度 %base"
-    //% base.min=0 base.max=100
-    export function pidStart(base: number = 40) {
-        writeReg(0x21, [base & 0xff, 32, 2, 8, 60])
+    //% base.min=0 base.max=100 base.defl=50
+    export function pidStart(base: number = 50) {
+        writeReg(0x21, [base & 0xff])
         writeReg(0x20, [1])
     }
 
