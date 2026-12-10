@@ -9,6 +9,8 @@ namespace robot {
     const ADDR = 0x30
     const DEV_ID = 0x5A
     const PROTOCOL = 0x14
+    const M1_DIR = 0x10
+    const M2_DIR = 0x12
 
     // 写寄存器：首字节为寄存器地址，其后数据按地址自增
     function writeReg(reg: number, data: number[]) {
@@ -49,28 +51,28 @@ namespace robot {
         return readReg(0x00, 1)[0]
     }
 
+    /**
+     * 手动控制电机，1 为左轮，2 为右轮。正数正转，负数反转，0 停车。
+     * 若已开启 PID 循迹，请先调用停止循迹。校准期间电机由固件停止。
+     */
     //% blockId=robot_motor block="电机 %index 速度 %speed"
     //% index.min=1 index.max=2
     //% speed.min=-100 speed.max=100
     export function motor(index: number, speed: number) {
-        if (index < 1 || index > 2) return
-        if (speed > 100) speed = 100
-        if (speed < -100) speed = -100
-        let dir = 0
-        if (speed > 0) dir = 1
-        else if (speed < 0) { dir = 2; speed = -speed }
-        if (index == 1) writeReg(0x10, [dir, speed])  // 左
-        else writeReg(0x12, [dir, speed])              // 右
+        if (index != 1 && index != 2) return
+        const magnitude = Math.min(100, Math.floor(Math.abs(speed)))
+        const dir = magnitude == 0 ? 0 : speed < 0 ? 2 : 1
+        writeReg(index == 1 ? M1_DIR : M2_DIR, [dir, magnitude])
     }
 
     //% blockId=robot_stop block="停车"
     export function stop() {
-        writeReg(0x10, [0, 0, 0, 0])
+        writeReg(M1_DIR, [0, 0, 0, 0])
     }
 
     //% blockId=robot_brake block="刹车"
     export function brake() {
-        writeReg(0x10, [3, 0, 3, 0])
+        writeReg(M1_DIR, [3, 0, 3, 0])
     }
 
     //% blockId=robot_servo block="舵机 %index 角度 %angle"

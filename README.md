@@ -39,6 +39,23 @@
 | 读取光敏 | 读取光敏 | `robot.light()` |
 | 现场校准 | 开始 / 结束 / 恢复出厂 | `robot.calStart()` / `robot.calFinish()` / `robot.factoryReset()` |
 
+## 电机正反转测试
+
+`robot.motor(1, speed)` 控制左电机 M1（AIN1/AIN2），`robot.motor(2, speed)` 控制右电机 M2（BIN1/BIN2）。速度单位为百分比，正数正转、负数反转、`0` 滑行停车。
+
+把车轮架空，先在 MakeCode JavaScript 编辑器运行这段代码。`robot.pidStop()` 让固件进入手动模式，`robot.stop()` 清除两路手动电机指令。若正在校准，等校准结束后再运行。确认左轮每秒换向一次后，可把两处 `1` 改成 `2` 测试右轮，再加回 `SHT2xDriver.read_temperature()` 检查一起运行的表现。
+
+```typescript
+robot.stop()
+robot.pidStop()
+basic.forever(function () {
+    robot.motor(1, 83)
+    basic.pause(1000)
+    robot.motor(1, -45)
+    basic.pause(1000)
+})
+```
+
 ## 说明
 
 - 扩展以 **TypeScript 命名空间 `robot`** 形式提供，安装后在 Python 里直接 `robot.servo(2, 90)` 调用；
