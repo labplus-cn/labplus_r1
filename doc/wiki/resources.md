@@ -5,10 +5,8 @@
 | 资料 | 内容 |
 |---|---|
 | [产品规格书](../../output/pdf/LabPlus_R1_产品规格书.pdf) | 规格、标注后的顶底视图及接口清单 |
-| [原理图](../labplus_R1.pdf) | CH582M、供电、插槽、电机驱动、循迹和扩展接口 |
 | [板载资源表](../labplus_R1板载资源.xlsx) | 插接主控与 CH582M 的信号分配 |
 | [产品外观](../img/产品外观.png) · [顶视图](../img/顶视图.png) · [底视图](../img/底视图.png) | 装车照片与器件实物位置 |
-| [固件下载与调试](../Download_and_Debug.md) | MounRiver Studio、USB ISP、UART ISP、WCH-Link 和日志排查 |
 | [MakeCode 扩展源码](../../robot.ts) · [MicroPython 驱动](../../examples/micropython_robot.py) | 主控端库文件 |
 
 ## 插接主控侧接口

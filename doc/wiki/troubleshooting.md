@@ -28,5 +28,3 @@
 - **按遥控器没反应**：先运行 [遥控器测试](../../examples/microbit/10_ir_remote.ts)，把 NEC 遥控器对准车上的接收器，查看串口有没有按键码。
 - **追光转反了**：用 [光敏读数示例](../../examples/microbit/04b_light_sensor.py) 分别照亮车头两边，按 [追光说明](../../examples/microbit/README.md#双光敏追光) 调整左右顺序或明暗方向。
 - **车头亮，底灯不亮**：用 [底灯示例](../../examples/microbit/11_rgb_underglow.ts)，按 micro:bit 的 A 键切换灯效，按 B 键熄灯。
-
-[技术诊断与固件下载](../Download_and_Debug.md)

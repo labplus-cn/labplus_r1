@@ -14,4 +14,4 @@ LabPlus R1 是一辆可以编程的小车。装上 micro:bit 或盛思 LabPlus Z
 
 ## 技术参考
 
-需要自己写驱动、查询命令或更新车上固件时，可查看 [API 参考](api.md)、[通信协议](protocol.md) 或 [固件下载与调试](../Download_and_Debug.md)。
+需要编写程序或查询指令时，可查看 [API 参考](api.md)和 [通信协议](protocol.md)。
