@@ -1,5 +1,7 @@
 # LabPlus R1 (CH582M) MakeCode 扩展
 
+[LabPlus R1 产品 Wiki](doc/wiki/README.md) · [快速上手](doc/wiki/quick-start.md) · [示例与课程](doc/wiki/examples.md)
+
 面向 micro:bit 的 MakeCode 扩展，通过 I2C 控制 LabPlus R1 外设从机板（CH582M）：
 5 路循迹 + 2 路光敏 + 双电机 + 双舵机 + 双 RGB 灯 + 循迹灯 + 现场校准。
 
