@@ -1,6 +1,6 @@
 // LabPlus R1 (CH582M) 外设从机 —— MakeCode 扩展
 //
-// 7 位 I2C 地址 0x30；micro:bit 接线：P19=SCL -> PB13，P20=SDA -> PB12，共地，
+// 7 位 I2C 地址 0x12；micro:bit 接线：P19=SCL -> PB13，P20=SDA -> PB12，共地，
 // 总线需 4.7kΩ 上拉到 3.3V。协议见 doc/I2C_Slave_Protocol.md（版本 0x14）。
 
 enum LabPlusMotorDirection {
@@ -13,7 +13,7 @@ enum LabPlusMotorDirection {
 //% color="#3b82f6" weight=90 icon="\uf1b9" block="LabPlus R1" advanced=false
 namespace robot {
 
-    const ADDR = 0x30
+    const ADDR = 0x12
     const DEV_ID = 0x5A
     const PROTOCOL = 0x14
     const M1_DIR = 0x10
@@ -60,7 +60,7 @@ namespace robot {
 
     /**
      * 手动控制电机，1 为左轮，2 为右轮。正数正转，负数反转，0 停车。
-     * 若已开启 PID 循迹，请先调用停止循迹。校准期间电机由固件停止。
+     * 若已开启 PID 循迹，请先调用停止循迹。校准期间电机由固件接管。
      */
     //% blockId=robot_motor block="电机 %index 速度 %speed"
     //% index.min=1 index.max=2
@@ -132,6 +132,19 @@ namespace robot {
         writeReg(0x20, [0])
     }
 
+    /**
+     * PID 修正量的绝对值超过阈值时，内侧轮以指定速度反转。阈值为 0 时关闭急转。
+     */
+    //% blockId=robot_pid_pivot block="设置循迹急转 阈值 %threshold 内轮反转速度 %innerSpeed"
+    //% threshold.min=0 threshold.max=255 threshold.defl=45
+    //% innerSpeed.min=0 innerSpeed.max=100 innerSpeed.defl=35
+    export function pidSetPivot(threshold: number, innerSpeed: number): void {
+        writeReg(0x2a, [
+            Math.max(0, Math.min(255, threshold)),
+            Math.max(0, Math.min(100, innerSpeed))
+        ])
+    }
+
     //% blockId=robot_cal_start block="开始校准"
     export function calStart() {
         writeReg(0x30, [1])
@@ -145,6 +158,37 @@ namespace robot {
     //% blockId=robot_factory_reset block="恢复出厂阈值"
     export function factoryReset() {
         writeReg(0x30, [3])
+    }
+
+    //% blockId=robot_cal_status block="校准状态"
+    export function calStatus(): number[] {
+        const d = readReg(0x31, 2)
+        return [d[0], d[1]]
+    }
+
+    //% blockId=robot_cal_thresholds block="读取每路阈值"
+    export function calThresholds(): number[] {
+        const d = readReg(0x33, 10)
+        const out: number[] = []
+        for (let i = 0; i < 5; i++) out.push(u16(d, i * 2))
+        return out
+    }
+
+    //% blockId=robot_cal_range block="读取黑白范围"
+    export function calRange(): number[] {
+        const d = readReg(0x40, 20)
+        const out: number[] = []
+        for (let i = 0; i < 5; i++) out.push(u16(d, i * 2))
+        for (let i = 0; i < 5; i++) out.push(u16(d, 10 + i * 2))
+        return out
+    }
+
+    /**
+     * 启用后，在 PID 循迹模式中按车上的校准键可启动原地旋转采样。
+     */
+    //% blockId=robot_cal_auto block="按键自动校准 %on"
+    export function calAutoEnable(on: boolean) {
+        writeReg(0x3d, [on ? 1 : 0])
     }
 
     //% blockId=robot_line block="读取循迹"
