@@ -24,13 +24,13 @@
 
 ## API（积木 / Python 通用）
 
-在积木工具箱打开「LabPlus R1」，可按电机、舵机、RGB 灯、RGB 底灯、循迹传感器、光敏传感器、超声波、红外遥控、PID 循迹、循迹校准和设备查找。鼠标移到积木上可查看用途、参数范围或返回值。
+在积木工具箱打开「LabPlus R1」。主列表提供方向式电机控制、停车、舵机、灯光、传感器读数、超声波、红外遥控和 PID 启停。「更多」（More）提供带正负号的电机控制、循迹校准与恢复出厂、全局阈值、PID 急转与偏差读数，以及设备连接检查。鼠标移到积木上可查看参数范围和返回值。
 
 | 功能 | 积木 | Python |
 |---|---|---|
 | 连接检查 | 连接并检查设备 | `robot.connect()` |
 | 电机 | 电机 (1/2) 速度 (-100~100) | `robot.motor(idx, speed)`（1=左、2=右） |
-| 停车 / 刹车 | 停车 / 刹车 | `robot.stop()` / `robot.brake()` |
+| 停车 | 停车 | `robot.stop()` |
 | 舵机 | 舵机 (1/2) 角度 (0~180) | `robot.servo(idx, angle)`（1=S1、2=S2） |
 | RGB | RGB 灯1 灯2 | `robot.rgb(m1, m2)` |
 | 灯效 | RGB 灯效 (0~7) 速度 | `robot.rgbEffect(effect, speed)` |
@@ -43,8 +43,8 @@
 | 读取光敏 | 读取光敏 | `robot.light()` |
 | 超声波 | 启动超声波测距 / 超声波距离（厘米） | `robot.ultrasonicStart()` / `robot.ultrasonicDistance()` |
 | 红外遥控 | 启动 NEC / 当收到 NEC 红外指令 / 红外遥控按键码 | `robot.irStart()` / `robot.onIrReceived(handler)` / `robot.irButtonCode()` |
-| 现场校准 | 开始 / 结束 / 恢复出厂 | `robot.calStart()` / `robot.calFinish()` / `robot.factoryReset()` |
-| 按键自动校准 | 按键自动校准 开/关 | `robot.calAutoEnable(on)` |
+| 现场校准 | 开始手动校准 / 提前结束校准并保存 / 恢复出厂阈值 | `robot.calStart()` / `robot.calFinish()` / `robot.factoryReset()` |
+| 按键自动校准 | 允许按键自动校准 开/关 | `robot.calAutoEnable(on)` |
 | 校准状态 | 校准状态（返回 [状态, 进度]） | `robot.calStatus()` |
 | 校准阈值 | 读取每路阈值 | `robot.calThresholds()` |
 | 校准范围 | 读取黑白范围 | `robot.calRange()` |
@@ -80,12 +80,22 @@ basic.forever(function () {
 
 ## 循迹设置、校准与恢复出厂
 
-1. **按键自动校准**。在程序中调用 `robot.calAutoEnable(true)`。把小车放在实际赛道的黑线上，再按车上的校准键。小车低速原地旋转约两圈，手动模式下即可启动。若探头无法在旋转中都扫到白底和黑线，可用 `robot.calStart()` 启动手动校准，在约 10 秒内移动或转动车身。
-2. **查看结果**。`robot.calStatus()` 返回状态和进度。状态 `2` 表示有效校准已保存或从 Flash 加载，`3` 表示采集失败，`4` 表示采样成功但 Flash 写入失败，本次通电仍会使用新值。`robot.calRange()` 的前五项是白值，后五项是黑值。`robot.calThresholds()` 返回五路实际生效的阈值，校准值由各路黑白中点计算。
-3. **设置阈值和速度**。无有效校准时，`robot.setThreshold(64)` 对应全局 ADC 阈值 1024。有有效校准时，数字循迹和 PID 使用每路校准阈值。用 `robot.pidStart(50)` 设置基础速度并启动循迹，默认急转阈值为 45、内轮反转速度为 35%。`robot.pidSetPivot(0, 35)` 可关闭急转。
-4. **恢复出厂循迹设置**。调用 `robot.factoryReset()` 会停车、退出 PID 并清除已保存的循迹校准。确认 `robot.calStatus()[0] == 0`，且 `robot.calThresholds()` 返回五个 1024。断电重启后可再确认一次。PID 参数和校准许可按上电默认值初始化，主控程序可以在启动时重新配置。
+校准积木在「LabPlus R1 → 更多 → 循迹校准」里。**每次校准只选下面一种方式，完成后再开始下一次。**
+
+| 方式 | 流程 |
+|---|---|
+| 按键自动校准 | 把「允许按键自动校准」设为开（`robot.calAutoEnable(true)`）。将小车放到黑线上，按车上校准键。小车低速原地转约两圈，采样通过后自行保存。用这一项时跳过「开始手动校准」和「提前结束校准并保存」。 |
+| 手动移动校准 | 将「允许按键自动校准」设为关，使用「开始手动校准」（`robot.calStart()`）。电机停止后，用手移动或转动车身，让五路探头都扫过白底和黑线。约 10 秒后自动结束，也可用「提前结束校准并保存」。 |
+
+校准完成后可检查以下项目：
+
+- **查看结果**。原有校准加载或本次校准保存成功时，`robot.calStatus()[0]` 为 `2`。`3` 为采集失败，`4` 为采样成功但 Flash 保存失败。`robot.calRange()` 的前五项是白值，后五项是黑值。
+- **设置阈值和速度**。无有效校准时，`robot.setThreshold(64)` 对应全局 ADC 阈值 1024。有有效校准时，数字循迹和 PID 使用每路校准阈值。用 `robot.pidStart(50)` 设置基础速度，`robot.pidSetPivot(0, 35)` 可关闭急转。
+- **恢复出厂循迹设置**。调用 `robot.factoryReset()` 会停车、退出 PID 并清除已保存的校准。确认 `robot.calStatus()[0] == 0`，且 `robot.calThresholds()` 返回五个 1024，断电重启后可再确认一次。
 
 ## 电机正反转测试
+
+「停车」会停止给车轮动力，小车靠摩擦自然停下。原来的「刹车」会通过电机主动制动，通常停得更快。电机工具箱统一提供「停车」，已有程序中的「刹车」及 `robot.brake()` 调用仍可使用。若正在 PID 循迹，先用「停止循迹」。
 
 在积木工具箱中使用 **电机 (1/2) [正转/反转] 速度 (0~100)**，可通过下拉菜单选择方向。
 

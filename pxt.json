@@ -1,6 +1,6 @@
 {
     "name": "labplus-r1",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "description": "LabPlus R1 (CH582M) robot control extension for micro:bit",
     "license": "MIT",
     "dependencies": {
