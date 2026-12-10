@@ -3,6 +3,13 @@
 // 7 位 I2C 地址 0x30；micro:bit 接线：P19=SCL -> PB13，P20=SDA -> PB12，共地，
 // 总线需 4.7kΩ 上拉到 3.3V。协议见 doc/I2C_Slave_Protocol.md（版本 0x14）。
 
+enum LabPlusMotorDirection {
+    //% block="正转"
+    Forward = 1,
+    //% block="反转"
+    Reverse = 2
+}
+
 //% color="#3b82f6" weight=90 icon="\uf1b9" block="LabPlus R1" advanced=false
 namespace robot {
 
@@ -63,6 +70,13 @@ namespace robot {
         const magnitude = Math.min(100, Math.floor(Math.abs(speed)))
         const dir = magnitude == 0 ? 0 : speed < 0 ? 2 : 1
         writeReg(index == 1 ? M1_DIR : M2_DIR, [dir, magnitude])
+    }
+
+    //% blockId=robot_motor_direction block="电机 %index %direction 速度 %speed"
+    //% index.min=1 index.max=2 speed.min=0 speed.max=100 speed.defl=50
+    export function motorDirection(index: number, direction: LabPlusMotorDirection, speed: number): void {
+        const magnitude = Math.max(0, Math.min(100, speed))
+        motor(index, direction === LabPlusMotorDirection.Reverse ? -magnitude : magnitude)
     }
 
     //% blockId=robot_stop block="停车"
